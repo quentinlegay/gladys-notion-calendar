@@ -9,6 +9,8 @@ workflow moves that section under the version it ships.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ## [1.0.1] - 2026-10-14
 
 ### Added
@@ -46,7 +48,8 @@ workflow moves that section under the version it ships.
   multi-arch image build and UI-driven release workflows.
 - `SECURITY.md` and `CLAUDE.md`.
 
-[Unreleased]: https://github.com/quentinlegay/gladys-notion-calendar/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/quentinlegay/gladys-notion-calendar/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/quentinlegay/gladys-notion-calendar/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/quentinlegay/gladys-notion-calendar/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/quentinlegay/gladys-notion-calendar/compare/v0.1.2...v1.0.0
 [0.1.2]: https://github.com/quentinlegay/gladys-notion-calendar/compare/v0.1.1...v0.1.2
