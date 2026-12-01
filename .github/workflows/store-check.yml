@@ -1,0 +1,48 @@
+# -----------------------------------------------------------------------------
+# Store admission checks: replays, in CI, the validation the Gladys integration
+# store indexer runs on this repository every hour
+# (https://github.com/GladysAssistant/integration-store):
+#   - manifest JSON Schema + code rules (gladys_version gates included);
+#   - browse categories;
+#   - user documentation (docs/en.md, docs/fr.md, and de/es when present);
+#   - the Docker image exists and is anonymously pullable;
+#   - the cover contract.
+# A failure here means the indexer would reject (and drop) the integration.
+#
+# On pull requests the image check is skipped (`--skip-image-check`): a release
+# bump references an image tag that build.yml has not pushed yet. Every other
+# check still runs. On `main` and on manual runs the full check runs, images
+# included, as the indexer does.
+# -----------------------------------------------------------------------------
+name: Store check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  store-check:
+    runs-on: ubuntu-latest
+    name: Store admission checks
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate (without image check)
+        if: github.event_name == 'pull_request'
+        run: npx --yes github:GladysAssistant/integration-store . --skip-image-check
+
+      - name: Validate (full)
+        if: github.event_name != 'pull_request'
+        run: npx --yes github:GladysAssistant/integration-store .
